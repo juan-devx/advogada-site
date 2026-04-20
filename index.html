@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosa Andrade Advocacia</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --bg-soft: #121212;
+      --card: #171717;
+      --text: #f5efe6;
+      --muted: #c9b79b;
+      --gold: #d8b074;
+      --gold-strong: #c99a55;
+      --line: rgba(216, 176, 116, 0.22);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #080808 0%, #0d0d0d 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 9, 9, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 20px;
+      background: radial-gradient(circle at top, rgba(216,176,116,0.12), rgba(255,255,255,0));
+    }
+
+    .brand-text strong {
+      display: block;
+      letter-spacing: 1px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .brand-text span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-strong) 100%);
+      color: #111;
+      box-shadow: 0 12px 30px rgba(201, 154, 85, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 84px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.18;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      background: var(--gold);
+      top: -120px;
+      right: -100px;
+    }
+
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      background: #5f4625;
+      bottom: -80px;
+      left: -80px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: 0.88rem;
+      letter-spacing: 0.4px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4vw, 4.5rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      color: #fff8ef;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      max-width: 700px;
+      color: #ded5c6;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .hero-point {
+      padding: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo-box {
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #050505;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    .hero-card p {
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      color: #d7cebf;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+      color: #ede3d3;
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 34px 0 28px;
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 10px;
+      color: #fff8ef;
+    }
+
+    .section-header p {
+      color: #d6cdbf;
+      font-size: 1rem;
+    }
+
+    .areas-grid,
+    .highlights-grid,
+    .links-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .areas-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p,
+    .card li {
+      color: #e1d8ca;
+      font-size: 0.98rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--gold);
+      padding: 22px 22px 22px 20px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 18px 18px 0;
+      color: #efe6d8;
+      font-size: 1.08rem;
+    }
+
+    .highlights-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .highlight-number {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(216,176,116,0.12);
+      border: 1px solid var(--line);
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .cta {
+      padding: 72px 0;
+    }
+
+    .cta-box {
+      padding: 34px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(216,176,116,0.12), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      margin-bottom: 12px;
+      color: #fff8ef;
+    }
+
+    .cta-box p {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      color: #e3dacd;
+      font-size: 1rem;
+    }
+
+    .links-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .link-card {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      transition: 0.25s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(216,176,116,0.45);
+    }
+
+    .link-card strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .link-card span {
+      color: #e8decf;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      margin-top: 30px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      color: #d3c4af;
+      font-size: 0.93rem;
+    }
+
+    .footer-wrap a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split,
+      .areas-grid,
+      .highlights-grid,
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .topbar-inner {
+        min-height: 72px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-card,
+      .card,
+      .cta-box {
+        padding: 22px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .footer-wrap {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-mark">⚖</div>
+        <div class="brand-text">
+          <strong>ROSA ANDRADE ADVOCACIA</strong>
+          <span>Taynara Rosa de Andrade Matsuda • OAB 41.3869</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#areas">Áreas de Atuação</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Atuação cível com foco em família e imobiliário</span>
+          <h1>Atendimento jurídico sério, estratégico e atento a cada detalhe do seu caso.</h1>
+          <p>
+            A <strong>Rosa Andrade Advocacia</strong> oferece atuação profissional e cuidadosa em demandas do Direito Cível,
+            com atenção especial para <strong>Direito de Família</strong> e <strong>Direito Imobiliário</strong>. Cada caso é tratado com responsabilidade,
+            clareza e dedicação, buscando segurança jurídica e a melhor condução para cada cliente.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Olá%2C%20gostaria%20de%20um%20atendimento%20jurídico." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+            <a class="btn btn-secondary" href="#areas">Ver áreas de atuação</a>
+          </div>
+
+          <div class="hero-points">
+            <div class="hero-point">Atendimento humano, claro e individualizado.</div>
+            <div class="hero-point">Atuação em questões patrimoniais e familiares sensíveis.</div>
+            <div class="hero-point">Compromisso com seriedade, competência e confiança.</div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="logo-box">
+            <img src="logo.jpg" alt="Logo Rosa Andrade Advocacia" />
+          </div>
+
+          <h2>Taynara Rosa de Andrade Matsuda</h2>
+          <p>
+            Advogada atuante na área cível, com foco principal em demandas de família e imobiliário, prestando atendimento
+            com zelo, organização e análise específica para cada situação.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">📍 Atendimento jurídico com foco em soluções práticas e seguras</div>
+            <div class="contact-item">⚖ Divórcio, guarda, alimentos, inventário, usucapião e adjudicação compulsória</div>
+            <div class="contact-item">✉ Contato direto e rápido para orientação inicial</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Áreas de atuação</span>
+          <h2>Atuação objetiva nas demandas que exigem atenção, técnica e sensibilidade.</h2>
+          <p>
+            O escritório atua na esfera cível, especialmente em causas que envolvem relações familiares, patrimônio e regularização imobiliária.
+          </p>
+        </div>
+
+        <div class="areas-grid">
+          <article class="card">
+            <h3>Direito de Família</h3>
+            <ul>
+              <li>Divórcio consensual e litigioso</li>
+              <li>Guarda e regulamentação de convivência</li>
+              <li>Pensão alimentícia e revisão de alimentos</li>
+              <li>Inventário e questões sucessórias</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Direito Imobiliário</h3>
+            <ul>
+              <li>Usucapião judicial e extrajudicial</li>
+              <li>Adjudicação compulsória</li>
+              <li>Regularização documental</li>
+              <li>Análise de situações patrimoniais e possessórias</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Atuação Cível</h3>
+            <ul>
+              <li>Orientação jurídica personalizada</li>
+              <li>Análise técnica do caso concreto</li>
+              <li>Estratégia processual e preventiva</li>
+              <li>Acompanhamento com clareza e responsabilidade</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container split">
+        <div class="card">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-tag">Sobre o escritório</span>
+            <h2>Competência técnica com cuidado real em cada atendimento.</h2>
+            <p>
+              A proposta da <strong>Rosa Andrade Advocacia</strong> é oferecer um atendimento jurídico direto, sério e confiável,
+              compreendendo que cada demanda envolve uma realidade própria e merece análise específica.
+            </p>
+            <p style="margin-top: 14px;">
+              O foco está em conduzir cada processo com organização, clareza nas orientações e atuação comprometida,
+              transmitindo segurança para quem busca apoio em momentos importantes e muitas vezes delicados.
+            </p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          “Cada caso exige atenção individual, estratégia adequada e um atendimento comprometido com a melhor solução possível.
+          Mais do que conduzir processos, o objetivo é oferecer segurança, seriedade e cuidado em cada etapa.”
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Diferenciais</span>
+          <h2>Por que escolher a Rosa Andrade Advocacia?</h2>
+          <p>
+            Um escritório voltado para quem busca confiança, discrição e condução jurídica responsável em causas patrimoniais e familiares.
+          </p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="card">
+            <span class="highlight-number">01</span>
+            <h3>Atendimento individualizado</h3>
+            <p>Cada situação é analisada com atenção ao contexto específico, sem soluções genéricas.</p>
+          </article>
+
+          <article class="card">
+            <span class="highlight-number">02</span>
+            <h3>Comunicação clara</h3>
+            <p>Orientações objetivas, acessíveis e transparentes para que o cliente compreenda cada etapa.</p>
+          </article>
+
+          <article class="card">
+            <span class="highlight-number">03</span>
+            <h3>Postura profissional</h3>
+            <p>Seriedade, organização e comprometimento na condução de cada demanda jurídica.</p>
+          </article>
+
+          <article class="card">
+            <span class="highlight-number">04</span>
+            <h3>Foco em resultado com responsabilidade</h3>
+            <p>Atuação estratégica, técnica e cuidadosa para buscar a melhor solução juridicamente adequada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Precisa de orientação jurídica em questão familiar ou imobiliária?</h2>
+          <p>
+            Entre em contato para um atendimento profissional, claro e comprometido com a análise cuidadosa do seu caso.
+          </p>
+          <a class="btn btn-primary" href="https://wa.me/5515996052492?text=Olá%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Taynara%20Rosa%20de%20Andrade%20Matsuda." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Contato</span>
+          <h2>Canais diretos para atendimento</h2>
+          <p>
+            Você pode entrar em contato pelos canais abaixo para tirar dúvidas iniciais e solicitar atendimento.
+          </p>
+        </div>
+
+        <div class="links-grid">
+          <a class="link-card" href="https://wa.me/5515996052492" target="_blank" rel="noopener noreferrer">
+            <strong>WhatsApp</strong>
+            <span>Clique para iniciar a conversa diretamente.</span>
+          </a>
+
+          <a class="link-card" href="mailto:contato@rosaandradeadvocacia.com.br">
+            <strong>E-mail</strong>
+            <span>Envie sua mensagem para contato profissional.</span>
+          </a>
+
+          <a class="link-card" href="https://www.instagram.com/rosaandradeadv/" target="_blank" rel="noopener noreferrer">
+            <strong>Instagram</strong>
+            <span>Acompanhe o perfil e entre em contato pela rede social.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>Rosa Andrade Advocacia • Taynara Rosa de Andrade Matsuda • OAB 41.3869</div>
+      <div>
+        <a href="#inicio">Voltar ao topo</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
