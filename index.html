@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rosa Andrade Advocacia</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     :root {
       --bg: #0b0b0b;
@@ -244,29 +246,27 @@
       box-shadow: var(--shadow);
     }
 
-<<<<<<< HEAD
     .logo-box {
-      aspect-ratio: 4 / 3;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      background: #050505;
-      display: grid;
-      place-items: center;
-      padding: 22px;
-      margin-bottom: 22px;
-      overflow: hidden;
+        min-height: 320px;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        background: #050505;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        margin-bottom: 22px;
+        overflow: hidden;
     }
-=======
-.logo-box {
-  border: none;
-  background: transparent;
-}
->>>>>>> 1d17a6a (Atualização do site)
 
     .logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+        max-width: 100%;
+        max-height: 320px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto;
+        display: block;
     }
 
     .hero-card h2 {
@@ -438,37 +438,10 @@
       border-color: rgba(216,176,116,0.45);
     }
 
-<<<<<<< HEAD
     .link-card strong {
       display: block;
       color: var(--gold);
       margin-bottom: 6px;
-=======
-    .icon-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .icon-title img {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-      opacity: 0.92;
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .link-card:hover .icon-title img {
-      transform: scale(1.1);
-    }
-
-    .icon-title strong {
-      display: block;
-      color: var(--gold);
->>>>>>> 1d17a6a (Atualização do site)
       font-size: 1.05rem;
     }
 
@@ -529,83 +502,78 @@
         padding: 22px;
       }
 
-<<<<<<< HEAD
       .btn {
         width: 100%;
       }
-=======
-    .btn {
-      width: 100%;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(216, 176, 116, 0.3);
-    }
-
-    .btn:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 10px rgba(216, 176, 116, 0.2);
-}
->>>>>>> 1d17a6a (Atualização do site)
 
       .footer-wrap {
         flex-direction: column;
         text-align: center;
       }
     }
-<<<<<<< HEAD
-=======
 
-    .logo-box {
-  aspect-ratio: 4 / 3;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  background: #050505;
+    .link-card strong {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0;
-  margin-bottom: 22px;
-  overflow: hidden;
+  gap: 10px;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-size: 1.05rem;
 }
 
-.logo-img {
-  width: 110%;
-  height: 110%;
-  object-fit: cover;
-  display: block;
+.link-card i,
+.link-card svg {
+  color: var(--gold);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
-.icon-title svg {
-  width: 24px;
-  height: 24px;
-  fill: var(--gold);
-  transition: transform 0.2s ease;
+.link-card strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-size: 1.05rem;
 }
 
-.link-card:hover svg {
-  transform: scale(1.15);
+.link-card strong svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.link-card strong {
+  gap: 12px;
+}
+
+.link-card svg {
+  opacity: 0.9;
 }
 
 .link-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.link-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, rgba(216,176,116,0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.link-card:hover::before {
+  opacity: 1;
 }
 
 .link-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  box-shadow: 0 0 25px rgba(216,176,116,0.25);
 }
-
-.link-card:hover .icon-title svg {
-  transform: scale(1.1);
-}
-
-.link-card:hover strong {
-  color: var(--gold-strong);
-}
->>>>>>> 1d17a6a (Atualização do site)
   </style>
 </head>
 <body>
@@ -615,11 +583,7 @@
         <div class="brand-mark">⚖</div>
         <div class="brand-text">
           <strong>ROSA ANDRADE ADVOCACIA</strong>
-<<<<<<< HEAD
-          <span>Taynara Rosa de Andrade Matsuda • OAB 41.3869</span>
-=======
           <span>Taynara Rosa de Andrade Matsuda • OAB 413.869</span>
->>>>>>> 1d17a6a (Atualização do site)
         </div>
       </a>
 
@@ -645,11 +609,7 @@
           </p>
 
           <div class="hero-actions">
-<<<<<<< HEAD
-            <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Olá%2C%20gostaria%20de%20um%20atendimento%20jurídico." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-=======
             <a class="btn btn-primary" href="https://wa.me/5515996052492?text=Olá%2C%20gostaria%20de%20um%20atendimento%20jurídico." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
->>>>>>> 1d17a6a (Atualização do site)
             <a class="btn btn-secondary" href="#areas">Ver áreas de atuação</a>
           </div>
 
@@ -662,11 +622,7 @@
 
         <aside class="hero-card">
           <div class="logo-box">
-<<<<<<< HEAD
-            <img src="logo.jpg" alt="Logo Rosa Andrade Advocacia" />
-=======
-            <img src="logo nova.png" alt="Logo Rosa Andrade Advocacia" class="logo-img" />
->>>>>>> 1d17a6a (Atualização do site)
+            <img src="logo nova.png" alt="Logo Rosa Andrade Advocacia" />
           </div>
 
           <h2>Taynara Rosa de Andrade Matsuda</h2>
@@ -676,9 +632,9 @@
           </p>
 
           <div class="contact-list">
-            <div class="contact-item">📍 Atendimento jurídico com foco em soluções práticas e seguras</div>
-            <div class="contact-item">⚖ Divórcio, guarda, alimentos, inventário, usucapião e adjudicação compulsória</div>
-            <div class="contact-item">✉ Contato direto e rápido para orientação inicial</div>
+            <div class="contact-item">Atendimento jurídico com foco em soluções práticas e seguras</div>
+            <div class="contact-item">Divórcio, guarda, alimentos, inventário, usucapião e adjudicação compulsória</div>
+            <div class="contact-item">Contato direto e rápido para orientação inicial</div>
           </div>
         </aside>
       </div>
@@ -802,94 +758,60 @@
       </div>
     </section>
 
-    <section id="contato">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Contato</span>
-          <h2>Canais diretos para atendimento</h2>
-          <p>
-            Você pode entrar em contato pelos canais abaixo para tirar dúvidas iniciais e solicitar atendimento.
-          </p>
-        </div>
-<<<<<<< HEAD
-
-        <div class="links-grid">
-          <a class="link-card" href="https://wa.me/5515996052492" target="_blank" rel="noopener noreferrer">
-            <strong>WhatsApp</strong>
-            <span>Clique para iniciar a conversa diretamente.</span>
-          </a>
-
-          <a class="link-card" href="mailto:contato@rosaandradeadvocacia.com.br">
-            <strong>E-mail</strong>
-            <span>Envie sua mensagem para contato profissional.</span>
-          </a>
-
-          <a class="link-card" href="https://www.instagram.com/rosaandradeadv/" target="_blank" rel="noopener noreferrer">
-            <strong>Instagram</strong>
-            <span>Acompanhe o perfil e entre em contato pela rede social.</span>
-          </a>
-        </div>
-      </div>
-=======
-<div class="links-grid">
-
-  <a class="link-card" href="https://wa.me/5515996052492" target="_blank" rel="noopener noreferrer">
-    <div class="icon-title">
-      <div class="icon-badge">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <path fill="currentColor" d="M19.11 17.23c-.27-.14-1.58-.78-1.82-.87-.24-.09-.42-.14-.6.14-.18.27-.69.87-.85 1.05-.16.18-.31.2-.58.07-.27-.14-1.13-.42-2.15-1.35-.8-.71-1.34-1.58-1.5-1.85-.16-.27-.02-.42.12-.56.13-.13.27-.31.4-.47.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.14-.6-1.45-.82-1.98-.21-.52-.43-.45-.6-.46h-.51c-.18 0-.47.07-.71.34-.24.27-.93.91-.93 2.22s.96 2.58 1.09 2.76c.13.18 1.88 2.87 4.56 4.03.64.27 1.14.43 1.53.55.64.2 1.22.17 1.68.11.51-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.11-.24-.18-.51-.31Z"/>
-          <path fill="currentColor" d="M16.02 3.2c-7.07 0-12.8 5.72-12.8 12.78 0 2.25.59 4.45 1.71 6.39L3 29l6.82-1.79a12.8 12.8 0 0 0 6.2 1.58h.01c7.06 0 12.79-5.73 12.79-12.79 0-3.42-1.33-6.64-3.75-9.06A12.71 12.71 0 0 0 16.02 3.2Zm0 23.42h-.01a10.6 10.6 0 0 1-5.41-1.49l-.39-.23-4.05 1.06 1.08-3.95-.25-.41a10.57 10.57 0 0 1-1.62-5.63c0-5.85 4.77-10.61 10.64-10.61 2.83 0 5.49 1.1 7.49 3.11a10.53 10.53 0 0 1 3.11 7.5c0 5.86-4.77 10.63-10.59 10.63Z"/>
-        </svg>
-      </div>
-      <strong>WhatsApp</strong>
+ <section id="contato">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Contato</span>
+      <h2>Canais diretos para atendimento</h2>
+      <p>
+        Você pode entrar em contato pelos canais abaixo para tirar dúvidas iniciais e solicitar atendimento.
+      </p>
     </div>
-    <span>Clique para iniciar a conversa diretamente.</span>
-  </a>
 
-  <a class="link-card" href="mailto:rosaandradeadvocacia@outlook.com">
-    <div class="icon-title">
-      <div class="icon-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M3 5.25A2.25 2.25 0 0 1 5.25 3h13.5A2.25 2.25 0 0 1 21 5.25v13.5A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V5.25Zm1.82-.75L12 10.1l7.18-5.6H4.82Zm14.68 2.14-6.81 5.31a1.13 1.13 0 0 1-1.38 0L4.5 6.64v12.11c0 .41.34.75.75.75h13.5c.41 0 .75-.34.75-.75V6.64Z"/>
-        </svg>
-      </div>
-      <strong>E-mail</strong>
+    <div class="links-grid">
+      <a class="link-card" href="https://wa.me/5515996052492" target="_blank" rel="noopener noreferrer">
+        <strong>
+          <i data-lucide="message-circle"></i>
+          WhatsApp
+        </strong>
+        <span>Clique para iniciar a conversa diretamente.</span>
+      </a>
+
+      <a class="link-card" href="mailto:contato@rosaandradeadvocacia.com.br">
+        <strong>
+          <i data-lucide="mail"></i>
+          E-mail
+        </strong>
+        <span>Envie sua mensagem para contato profissional.</span>
+      </a>
+
+<a class="link-card" href="https://www.instagram.com/rosaandradeadv/" target="_blank" rel="noopener noreferrer">
+  <strong>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37a4 4 0 1 1-2.63-3.74 4 4 0 0 1 2.63 3.74z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+    Instagram
+  </strong>
+  <span>Acompanhe o perfil e entre em contato pela rede social.</span>
+</a>
     </div>
-    <span>Envie sua mensagem para contato profissional.</span>
-  </a>
-
-  <a class="link-card" href="https://www.instagram.com/rosaandradeadv/" target="_blank" rel="noopener noreferrer">
-    <div class="icon-title">
-      <div class="icon-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm8.88 1.62a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5Z"/>
-        </svg>
-      </div>
-      <strong>Instagram</strong>
-    </div>
-    <span>Acompanhe o perfil e entre em contato pela rede social.</span>
-  </a>
-
-</div>
->>>>>>> 1d17a6a (Atualização do site)
-    </section>
+  </div>
+</section>
   </main>
 
   <footer>
     <div class="container footer-wrap">
-<<<<<<< HEAD
-      <div>Rosa Andrade Advocacia • Taynara Rosa de Andrade Matsuda • OAB 41.3869</div>
-=======
       <div>Rosa Andrade Advocacia • Taynara Rosa de Andrade Matsuda • OAB 413.869</div>
->>>>>>> 1d17a6a (Atualização do site)
       <div>
         <a href="#inicio">Voltar ao topo</a>
       </div>
     </div>
   </footer>
+  <script>
+
+  lucide.createIcons();
+</script>
 </body>
-<<<<<<< HEAD
 </html>
-=======
-</html>
->>>>>>> 1d17a6a (Atualização do site)
