@@ -29,12 +29,13 @@
       scroll-behavior: smooth;
     }
 
-    body {
-      font-family: Georgia, "Times New Roman", serif;
-      background: linear-gradient(180deg, #080808 0%, #0d0d0d 100%);
-      color: var(--text);
-      line-height: 1.6;
-    }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--text);
+  line-height: 1.6;
+
+  background: linear-gradient(180deg, #050505 0%, #080808 100%);
+}
 
     a {
       color: inherit;
@@ -152,16 +153,6 @@
       padding: 84px 0 64px;
       position: relative;
       overflow: hidden;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      z-index: 0;
-      opacity: 0.18;
     }
 
     .hero::before {
@@ -573,6 +564,75 @@
 
 .link-card:hover {
   box-shadow: 0 0 25px rgba(216,176,116,0.25);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    circle at 10% 20%,
+    rgba(216,176,116,0.12),
+    transparent 40%
+  ),
+  radial-gradient(
+    circle at 90% 80%,
+    rgba(216,176,116,0.08),
+    transparent 50%
+  );
+}
+
+body {
+  position: relative;
+  z-index: 1;
+}
+
+:root {
+  --bg: #050505;
+  --bg-soft: #0a0a0a;
+  --card: #101010;
+  --text: #f5efe6;
+  --muted: #cfc3ae;
+
+  --gold: #d6b36a;
+  --gold-soft: #b8924f;
+  --gold-glow: rgba(214, 179, 106, 0.16);
+  --gold-line: rgba(214, 179, 106, 0.22);
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 20% 35%, rgba(214, 179, 106, 0.12), transparent 38%),
+    radial-gradient(circle at 70% 20%, rgba(214, 179, 106, 0.05), transparent 30%),
+    linear-gradient(180deg, #050505 0%, #080808 100%);
+}
+
+section {
+  background: transparent;
+}
+
+#areas {
+  background: #050505 !important;
+}
+
+#areas::before,
+#areas::after {
+  display: none !important;
+}
+
+body {
+  background: #050505 !important;
+}
+
+.hero {
+  background: transparent !important;
+}
+
+#areas {
+  background: transparent !important;
 }
   </style>
 </head>
